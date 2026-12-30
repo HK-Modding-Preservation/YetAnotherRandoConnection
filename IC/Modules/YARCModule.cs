@@ -10,6 +10,7 @@ namespace YetAnotherRandoConnection {
         public static YARCModule Instance => ItemChangerMod.Modules.GetOrAdd<YARCModule>();
         public int Bombs = 0;
         public int Orbs = 0;
+        public int TotalOrbs = 0;
         public void RecordItem(string item) {
             OnItemObtained?.Invoke(item);
         }

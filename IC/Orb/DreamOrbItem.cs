@@ -15,6 +15,7 @@ namespace YetAnotherRandoConnection {
             };
             InteropTag tag = RandoInterop.AddTag(this);
             tag.Properties["PinSprite"] = new EmbeddedSprite("pin_dream_orb");
+            tag.Properties["PoolGroup"] = "Whispering Roots";
         }
 
         public override void GiveImmediate(GiveInfo info) {

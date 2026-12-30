@@ -42,7 +42,7 @@ namespace YetAnotherRandoConnection {
             bool orbRando = YetAnotherRandoConnection.Settings.DreamOrbs;
             string subTitle = "";
             if(YetAnotherRandoConnection.Settings.DreamOrbs)
-                subTitle += $"Orbs obtained: {YARCModule.Instance.Orbs} / 482";
+                subTitle += $"Orbs obtained: {YARCModule.Instance.Orbs} / {YARCModule.Instance.TotalOrbs}";
             if(YetAnotherRandoConnection.Settings.JellyEggBombs) {
                 if(subTitle.Length > 1)
                     subTitle += " | ";

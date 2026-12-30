@@ -10,6 +10,7 @@ namespace YetAnotherRandoConnection {
             name = Consts.EggBomb;
             InteropTag tag = RandoInterop.AddTag(this);
             tag.Properties["PinSprite"] = new EmbeddedSprite("pin_egg_bomb");
+            tag.Properties["PoolGroup"] = "Jelly Egg Bombs";
             AddTag<PersistentItemTag>().Persistence = Persistence.Persistent;
             UIDef = new MsgUIDef {
                 name = new BoxedString(RandoInterop.clean(Consts.EggBomb)),

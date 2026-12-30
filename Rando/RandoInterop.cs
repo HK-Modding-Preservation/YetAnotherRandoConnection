@@ -54,6 +54,8 @@ namespace YetAnotherRandoConnection {
                 ItemChangerMod.Modules.Remove(ItemChangerMod.Modules.GetOrAdd<GreatHopperEasterEgg>());
             if(YetAnotherRandoConnection.Settings.LoveJars)
                 ItemChangerMod.Modules.GetOrAdd<LoveJarModule>();
+
+            YARCModule.Instance.TotalOrbs = controller.ctx.itemPlacements.Count(ip => ip.Item.Name == Consts.EssenceOrb);
         }
 
         private static void LogRandoSettings(LogArguments args, TextWriter w) {
@@ -62,10 +64,12 @@ namespace YetAnotherRandoConnection {
         }
 
         public static void DefineLocations() {
-            static void DefineLoc(AbstractLocation loc, string scene, string sprite, float x, float y) {
+            static void DefineLoc(AbstractLocation loc, string scene, string sprite, float x, float y, string group = "") {
                 InteropTag tag = AddTag(loc);
                 tag.Properties["PinSprite"] = new EmbeddedSprite(sprite);
                 tag.Properties["WorldMapLocation"] = (scene, x, y);
+                if(!string.IsNullOrEmpty(group))
+                    tag.Properties["PoolGroup"] = group;
                 Finder.DefineCustomLocation(loc);
             }
 
@@ -107,7 +111,7 @@ namespace YetAnotherRandoConnection {
                     string name = Consts.GetOrbNumName(area, i);
                     Vector2 coords = DreamOrbCoords.data[name];
                     DreamOrbLocation orbLoc = new() { name = name, sceneName = scene };
-                    DefineLoc(orbLoc, scene, "pin_dream_orb", coords.x, coords.y);
+                    DefineLoc(orbLoc, scene, "pin_dream_orb", coords.x, coords.y, "Whispering Roots");
                 }
             }
 
@@ -115,7 +119,7 @@ namespace YetAnotherRandoConnection {
                 string scene = VineCoords.placementToPosition[name].Item1;
                 Vector2 coords = VineCoords.placementToPosition[name].Item2;
                 VineLocation vineLoc = new() { name = name, sceneName = scene };
-                DefineLoc(vineLoc, scene, "pin_vine", coords.x, coords.y);
+                DefineLoc(vineLoc, scene, "pin_vine", coords.x, coords.y, "Vines");
             }
 
             ChainLocation chainLoc = new() { name = Consts.Chain, sceneName = SceneNames.Ruins1_28 };
@@ -125,7 +129,7 @@ namespace YetAnotherRandoConnection {
                 string scene = SoulJarCoords.placementToPosition[name].Item1;
                 Vector2 coords = SoulJarCoords.placementToPosition[name].Item2;
                 ObjectLocation objLoc = new() { name = name, objectName = SoulJarCoords.placementToName[name], sceneName = scene, forceShiny = false, flingType = FlingType.Everywhere };
-                DefineLoc(objLoc, scene, "pin_soul_jar", coords.x, coords.y);
+                DefineLoc(objLoc, scene, "pin_soul_jar", coords.x, coords.y, "Soul Totems");
             }
 
             foreach(string name in Consts.HivePlatNames) {
@@ -139,7 +143,7 @@ namespace YetAnotherRandoConnection {
                 string scene = EggBombCoords.placementToPosition[name].Item1;
                 Vector2 coords = EggBombCoords.placementToPosition[name].Item2;
                 JellyEggBombLocation bombLoc = new() { name = name, sceneName = scene };
-                DefineLoc(bombLoc, scene, "pin_egg_bomb", coords.x, coords.y);
+                DefineLoc(bombLoc, scene, "pin_egg_bomb", coords.x, coords.y, "Jelly Egg Bombs");
             }
 
             TelescopeLocation teleLoc = new() { name = Consts.Telescope, sceneName = SceneNames.Ruins2_Watcher_Room };
@@ -151,7 +155,7 @@ namespace YetAnotherRandoConnection {
             foreach(string name in Consts.StalactiteNames) {
                 (string scene, Vector2 coords) = StalactiteCoords.placementToPosition[name];
                 StalactiteLocation spikeLoc = new() { name = name, sceneName = scene };
-                DefineLoc(spikeLoc, scene, "pin_stalactite", coords.x, coords.y);
+                DefineLoc(spikeLoc, scene, "pin_stalactite", coords.x, coords.y, "Stalactites");
             }
 
             foreach(string name in Consts.LoveJarNames) {

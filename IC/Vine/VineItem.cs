@@ -9,6 +9,7 @@ namespace YetAnotherRandoConnection {
             this.name = name;
             InteropTag tag = RandoInterop.AddTag(this);
             tag.Properties["PinSprite"] = new EmbeddedSprite("pin_vine");
+            tag.Properties["PoolGroup"] = "Vines";
             UIDef = new MsgUIDef {
                 name = new BoxedString(RandoInterop.clean(name)),
                 shopDesc = description,

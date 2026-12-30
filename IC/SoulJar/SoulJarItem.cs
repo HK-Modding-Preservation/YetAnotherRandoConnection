@@ -12,6 +12,7 @@ namespace YetAnotherRandoConnection {
             soulTotemSubtype = SoulTotemSubtype.B;
             InteropTag tag = RandoInterop.AddTag(this);
             tag.Properties["PinSprite"] = new EmbeddedSprite("pin_soul_jar");
+            tag.Properties["PoolGroup"] = "Soul Totems";
             UIDef = new MsgUIDef() {
                 name = new BoxedString("Soul Refill"),
                 shopDesc = new BoxedString("Will that be CACHE or CREDIT?"),
